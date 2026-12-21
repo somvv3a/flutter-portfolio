@@ -216,11 +216,11 @@ class HeroBlock extends StatelessWidget {
             child: Text(s['role']!, style: const TextStyle(fontSize: 12, color: T.accent2, fontWeight: FontWeight.w600)),
           ),
           const SizedBox(height: 18),
-          Text(s['hero']!, style: TextStyle(fontFamily: T.disp, fontSize: wide ? 50 : 34, height: 1.12, fontWeight: FontWeight.w700, color: T.ink, letterSpacing: -0.8)),
+          Text(s['hero']!, style: TextStyle(fontFamily: T.disp, fontSize: wide ? 48 : 28, height: 1.12, fontWeight: FontWeight.w700, color: T.ink, letterSpacing: -0.8)),
           const SizedBox(height: 16),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
-            child: Text(s['lead']!, style: const TextStyle(fontSize: 16, height: 1.8, color: T.muted)),
+            child: Text(s['lead']!, style: const TextStyle(fontSize: 15.5, height: 1.8, color: T.muted)),
           ),
           const SizedBox(height: 26),
           Wrap(
