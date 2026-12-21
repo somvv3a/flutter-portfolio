@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6F6F4">
+  <meta name="description" content="Ismail Mohamed - Flutter developer. Eight real Flutter apps with live demos and source.">
+  <title>Ismail Mohamed · Flutter apps</title>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <style>
+    html,body{background:#F6F6F4;margin:0;height:100%}
+    body{font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif}
+    #boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#5C6066;background:#F6F6F4;font-size:14px}
+  </style>
+</head>
+<body>
+  <div id="boot">Ismail Mohamed · Flutter</div>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var b = document.getElementById('boot');
+      if (b) b.remove();
+    });
+  </script>
+</body>
+</html>
