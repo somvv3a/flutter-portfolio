@@ -365,17 +365,17 @@ class ProjectCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: 300,
+            height: 320,
             width: double.infinity,
             decoration: const BoxDecoration(
               color: T.bg,
               border: Border(bottom: BorderSide(color: T.line)),
               borderRadius: BorderRadius.vertical(top: Radius.circular(T.rLg)),
             ),
-            padding: const EdgeInsets.fromLTRB(26, 18, 26, 0),
+            padding: const EdgeInsets.fromLTRB(40, 22, 40, 0),
             child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
-              child: Image.asset('assets/projects/${p.slug}.png', fit: BoxFit.cover, alignment: Alignment.topCenter),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+              child: Image.asset('assets/projects/${p.slug}-frame.png', fit: BoxFit.cover, alignment: Alignment.topCenter),
             ),
           ),
           Padding(
