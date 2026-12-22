@@ -18,6 +18,11 @@ class T {
   static const accent2 = Color(0xFF8E4220);
   static const accentWash = Color(0xFFF3E7E0);
   static const accentOnDark = Color(0xFFE9A98B);
+  // cinematic layer
+  static const glowA = Color(0xFFE7C9B8);
+  static const glowB = Color(0xFFD9E7D2);
+  static const glowC = Color(0xFFE3DCEF);
+  static const inkSoft = Color(0xFF3A3D42);
 
   static const r = 6.0;
   static const rLg = 10.0;

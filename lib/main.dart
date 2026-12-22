@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'tokens.dart';
@@ -17,36 +18,36 @@ class Project {
 
 const List<Project> kProjects = [
   Project('masroofy', 'masroofy', 'مصاريفي', 'Masroofy',
-      'تتبّع مصروفات شهرية: ميزانية، فئات، تقارير، وحفظ محلي.',
-      'Monthly expense tracking with budget, categories, reports and local storage.',
-      ['Flutter', 'Dart', 'shared_preferences']),
+      'مصروفات شهرية بميزانية وفئات وتقارير، مع حفظ محلي وتقارير بصرية.',
+      'Monthly expenses with budget, categories and reports, with local storage and visual reports.',
+      ['Flutter', 'Dart', 'Local storage']),
   Project('prayer', 'mawaqit', 'مواقيت', 'Mawaqit',
-      'مواقيت الصلاة لمدن مصر من Aladhan API مع عدّاد تنازلي والتاريخ الهجري.',
-      'Prayer times for Egyptian cities from the Aladhan API, live countdown and Hijri date.',
+      'مواقيت الصلاة لمدن مصر مع عدّاد تنازلي وتاريخ هجري من Aladhan API.',
+      'Prayer times for Egyptian cities with a live countdown and Hijri date from the Aladhan API.',
       ['Flutter', 'REST API', 'http']),
   Project('workout', 'tamarini', 'تمريني', 'Tamarini',
-      'خطط تمرين وجلسة مباشرة بمؤقّت راحة وتتبّع المجموعات.',
-      'Workout plans with a live session, rest timer and set tracking.',
+      'خطط تمرين وجلسة مباشرة بمؤقّت راحة وتتبّع للمجموعات.',
+      'Workout plans and a live session with a rest timer and set tracking.',
       ['Flutter', 'Dart', 'Timer']),
   Project('food', 'matami', 'مطعم النخيل', 'Palm Restaurant',
       'قائمة طعام بفئات، تفاصيل صنف، وسلة بكميات وإجمالي.',
-      'Menu with categories, item detail with sizes, and a cart with quantities and totals.',
+      'A menu with categories, item detail, and a cart with quantities and totals.',
       ['Flutter', 'State management']),
   Project('notes', 'mothakirat', 'مذكراتي', 'Notes',
-      'ملاحظات سريعة مع بحث، تصنيفات، وتثبيت، وحفظ محلي.',
-      'Quick notes with search, tags, pinning and local storage.',
-      ['Flutter', 'shared_preferences']),
+      'ملاحظات بتصنيفات وبحث وتثبيت، ومحفوظة على الجهاز.',
+      'Notes with tags, search and pinning, stored on the device.',
+      ['Flutter', 'Local storage']),
   Project('quiz', 'ikhtibar', 'اختبار', 'Quiz',
-      'كويز عربي بثلاث مواضيع، مؤقّت لكل سؤال، ونتيجة ومراجعة.',
-      'Arabic quiz with three topics, per-question timer, score and review.',
+      'كويز عربي بثلاث مواضيع ومؤقّت لكل سؤال ومراجعة نتيجة.',
+      'An Arabic quiz with three topics, a per-question timer and a result review.',
       ['Flutter', 'Dart', 'Timer']),
   Project('weather', 'taqs', 'طقس', 'Weather',
-      'حالة الجو وتوقعات ستة أيام من Open-Meteo مع بحث المدن.',
-      'Current conditions and a six-day forecast from Open-Meteo, with city search.',
+      'حالة الجو وستة أيام قدام من Open-Meteo مع بحث المدن.',
+      'Live conditions and a six-day forecast from Open-Meteo, with city search.',
       ['Flutter', 'REST API', 'http']),
   Project('qr', 'qartas', 'قرطاس', 'Qartas',
       'مولّد رموز QR بألوان وأنواع وسجل محفوظ.',
-      'QR generator with colour presets, kinds and saved history.',
+      'QR generator with colour presets, kinds and a saved history.',
       ['Flutter', 'qr_flutter']),
 ];
 
@@ -54,15 +55,18 @@ const Map<String, Map<String, String>> kStrings = {
   'ar': {
     'name': 'إسماعيل محمد',
     'role': 'مطوّر تطبيقات فلاتر',
-    'hero': 'أبني تطبيقات موبايل عربية، سريعة ومرتّبة.',
-    'lead': 'ثمانية تطبيقات فلاتر حقيقية، كل واحد منها شغّال دلوقتي: تقدر تفتح الديمو وتجرّبه من المتصفح، وتشوف الكود على جيت هاب.',
+    'hero1': 'أبني تطبيقات',
+    'hero2': 'عربية',
+    'hero3': 'بإحساس سينمائي.',
+    'lead': 'ثمانية تطبيقات فلاتر شغّالة دلوقتي. افتح أي ديمو وجرّبه من المتصفح، وشوف الكود على جيت هاب.',
     'cta1': 'شوف المشاريع',
     'cta2': 'تواصل معايا',
     'projects': 'المشاريع',
-    'projectsSub': 'كل تطبيق هنا مبني بالكامل: واجهة، حالة، وتخزين أو API.',
+    'projectsSub': 'كل تطبيق مبني بالكامل: واجهة، حالة، وتخزين أو API حقيقي.',
     'demo': 'الديمو',
     'code': 'الكود',
     'skills': 'المهارات',
+    'skillsSub': 'اللي بستخدمه فعلاً في الشغل.',
     'contact': 'تواصل',
     'contactLead': 'متاح لشغل فلاتر: تطبيق جديد، شاشات، أو تحسين تطبيق موجود.',
     'whatsapp': 'واتساب',
@@ -72,15 +76,18 @@ const Map<String, Map<String, String>> kStrings = {
   'en': {
     'name': 'Ismail Mohamed',
     'role': 'Flutter developer',
-    'hero': 'I build fast, tidy Arabic mobile apps.',
-    'lead': 'Eight real Flutter apps, each one running today: open the demo and try it in the browser, then read the code on GitHub.',
+    'hero1': 'I build',
+    'hero2': 'Arabic apps',
+    'hero3': 'with a cinematic feel.',
+    'lead': 'Eight Flutter apps running today. Open any demo and try it in the browser, then read the code on GitHub.',
     'cta1': 'See the work',
     'cta2': 'Get in touch',
     'projects': 'Projects',
-    'projectsSub': 'Every app here is built end to end: UI, state, and storage or an API.',
+    'projectsSub': 'Every app is built end to end: UI, state, and real storage or an API.',
     'demo': 'Live demo',
     'code': 'Code',
     'skills': 'Skills',
+    'skillsSub': 'What I actually use.',
     'contact': 'Contact',
     'contactLead': 'Available for Flutter work: a new app, screens, or improving an existing one.',
     'whatsapp': 'WhatsApp',
@@ -100,6 +107,14 @@ class Lang extends ChangeNotifier {
   }
 }
 
+class ScrollScope extends InheritedWidget {
+  final ScrollController controller;
+  const ScrollScope({super.key, required this.controller, required super.child});
+  static ScrollController? of(BuildContext c) => c.dependOnInheritedWidgetOfExactType<ScrollScope>()?.controller;
+  @override
+  bool updateShouldNotify(ScrollScope old) => old.controller != controller;
+}
+
 class PortfolioApp extends StatelessWidget {
   const PortfolioApp({super.key});
 
@@ -109,13 +124,26 @@ class PortfolioApp extends StatelessWidget {
       title: 'Ismail Mohamed · Flutter',
       debugShowCheckedModeBanner: false,
       theme: siteTheme(),
-      home: const Directionality(textDirection: TextDirection.rtl, child: HomePage()),
+      home: const HomePage(),
     );
   }
 }
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -125,35 +153,46 @@ class HomePage extends StatelessWidget {
         final s = Lang.instance.s;
         final ar = Lang.instance.ar;
         return Scaffold(
-          body: Directionality(
-            textDirection: ar ? TextDirection.rtl : TextDirection.ltr,
-            child: SingleChildScrollView(
+          body: ScrollScope(
+            controller: _scroll,
+            child: Directionality(
+              textDirection: ar ? TextDirection.rtl : TextDirection.ltr,
               child: Column(
                 children: [
-                  const NavBar(),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: T.wrap),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 22),
+                  NavBar(scroll: _scroll, s: s),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      controller: _scroll,
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 54),
-                          HeroBlock(s: s),
-                          const SizedBox(height: 60),
-                          SectionHead(title: s['projects']!, sub: s['projectsSub']!),
-                          const SizedBox(height: 22),
-                          const ProjectGrid(),
-                          const SizedBox(height: 64),
-                          SectionHead(title: s['skills']!, sub: ''),
-                          const SizedBox(height: 16),
-                          const Skills(),
-                          const SizedBox(height: 64),
+                          HeroSection(s: s),
+                          Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: T.wrap),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 22),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const SizedBox(height: 40),
+                                    Reveal(child: SectionHead(index: '01', title: s['projects']!, sub: s['projectsSub']!)),
+                                    const SizedBox(height: 26),
+                                    const ProjectGrid(),
+                                    const SizedBox(height: 70),
+                                    Reveal(child: SectionHead(index: '02', title: s['skills']!, sub: s['skillsSub']!)),
+                                    const SizedBox(height: 18),
+                                    const Reveal(child: Skills()),
+                                    const SizedBox(height: 70),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          ContactSection(s: s),
                         ],
                       ),
                     ),
                   ),
-                  ContactSection(s: s),
                 ],
               ),
             ),
@@ -164,152 +203,412 @@ class HomePage extends StatelessWidget {
   }
 }
 
-class NavBar extends StatelessWidget {
-  const NavBar({super.key});
+class Reveal extends StatefulWidget {
+  final Widget child;
+  final int delayMs;
+  final double dy;
+  const Reveal({super.key, required this.child, this.delayMs = 0, this.dy = 34});
+
+  @override
+  State<Reveal> createState() => _RevealState();
+}
+
+class _RevealState extends State<Reveal> {
+  bool shown = false;
+  ScrollController? _c;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final c = ScrollScope.of(context);
+    if (c != _c) {
+      _c?.removeListener(_check);
+      _c = c;
+      _c?.addListener(_check);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _check());
+  }
+
+  @override
+  void dispose() {
+    _c?.removeListener(_check);
+    super.dispose();
+  }
+
+  void _check() {
+    if (shown || !mounted) return;
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return;
+    final y = box.localToGlobal(Offset.zero).dy;
+    final h = MediaQuery.of(context).size.height;
+    if (y < h * 0.9) {
+      Future.delayed(Duration(milliseconds: widget.delayMs), () {
+        if (mounted) setState(() => shown = true);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final s = Lang.instance.s;
-    return Container(
-      decoration: const BoxDecoration(
-        color: T.bg,
-        border: Border(bottom: BorderSide(color: T.line)),
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: T.wrap),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-            child: Row(
-              children: [
-                Container(width: 10, height: 10, decoration: const BoxDecoration(color: T.accent, shape: BoxShape.circle)),
-                const SizedBox(width: 10),
-                Text(s['name']!, style: const TextStyle(fontFamily: T.disp, fontWeight: FontWeight.w700, fontSize: 16)),
-                const Spacer(),
-                TextButton(
-                  onPressed: () => Lang.instance.toggle(),
-                  child: Text(Lang.instance.ar ? 'EN' : 'ع', style: const TextStyle(color: T.accent, fontWeight: FontWeight.w700)),
-                ),
-              ],
-            ),
-          ),
-        ),
+    return AnimatedOpacity(
+      opacity: shown ? 1 : 0,
+      duration: const Duration(milliseconds: 700),
+      curve: Curves.easeOutCubic,
+      child: AnimatedSlide(
+        offset: shown ? Offset.zero : Offset(0, widget.dy / 100),
+        duration: const Duration(milliseconds: 800),
+        curve: Curves.easeOutCubic,
+        child: widget.child,
       ),
     );
   }
 }
 
-class HeroBlock extends StatelessWidget {
+class NavBar extends StatefulWidget {
+  final ScrollController scroll;
   final Map<String, String> s;
-  const HeroBlock({super.key, required this.s});
+  const NavBar({super.key, required this.scroll, required this.s});
+
+  @override
+  State<NavBar> createState() => _NavBarState();
+}
+
+class _NavBarState extends State<NavBar> {
+  double progress = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.scroll.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    final max = widget.scroll.position.maxScrollExtent;
+    final v = max <= 0 ? 0.0 : (widget.scroll.offset / max).clamp(0.0, 1.0);
+    if ((v - progress).abs() > 0.004) setState(() => progress = v);
+  }
+
+  @override
+  void dispose() {
+    widget.scroll.removeListener(_onScroll);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, c) {
-      final wide = c.maxWidth > 760;
-      final text = Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return Container(
+      decoration: const BoxDecoration(color: T.bg, border: Border(bottom: BorderSide(color: T.line))),
+      child: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(color: T.accentWash, borderRadius: BorderRadius.circular(T.r)),
-            child: Text(s['role']!, style: const TextStyle(fontSize: 12, color: T.accent2, fontWeight: FontWeight.w600)),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: T.wrap),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+                child: Row(
+                  children: [
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0.4, end: 1),
+                      duration: const Duration(milliseconds: 1400),
+                      curve: Curves.easeInOut,
+                      builder: (context, v, _) => Container(
+                        width: 9,
+                        height: 9,
+                        decoration: BoxDecoration(shape: BoxShape.circle, color: T.accent.withValues(alpha: 0.35 + 0.65 * v)),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Text(widget.s['name']!, style: const TextStyle(fontFamily: T.disp, fontWeight: FontWeight.w700, fontSize: 16)),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: () => Lang.instance.toggle(),
+                      child: Text(Lang.instance.ar ? 'EN' : 'ع', style: const TextStyle(color: T.accent, fontWeight: FontWeight.w700)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          const SizedBox(height: 18),
-          Text(s['hero']!, style: TextStyle(fontFamily: T.disp, fontSize: wide ? 48 : 28, height: 1.12, fontWeight: FontWeight.w700, color: T.ink, letterSpacing: -0.8)),
-          const SizedBox(height: 16),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Text(s['lead']!, style: const TextStyle(fontSize: 15.5, height: 1.8, color: T.muted)),
-          ),
-          const SizedBox(height: 26),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              _Primary(label: s['cta1']!, onTap: () => _launch('https://somvv3a.github.io/flutter-portfolio/#work')),
-              _Ghost(label: s['cta2']!, onTap: () => _launch('https://wa.me/201040685877')),
-            ],
+          SizedBox(
+            height: 2,
+            child: FractionallySizedBox(
+              alignment: AlignmentDirectional.centerStart,
+              widthFactor: progress < 0.002 ? 0.002 : progress,
+              child: Container(color: T.accent),
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class HeroSection extends StatefulWidget {
+  final Map<String, String> s;
+  const HeroSection({super.key, required this.s});
+
+  @override
+  State<HeroSection> createState() => _HeroSectionState();
+}
+
+class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 24))..repeat();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, outer) {
+      final wide = outer.maxWidth > 820;
+      final content = Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: T.wrap),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 22, vertical: wide ? 0 : 30),
+            child: wide
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(flex: 6, child: _heroText(true)),
+                      const SizedBox(width: 30),
+                      Expanded(flex: 5, child: Center(child: _PhoneHero(controller: _c, width: 250))),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _heroText(false),
+                      const SizedBox(height: 26),
+                      Center(child: _PhoneHero(controller: _c, width: 210)),
+                    ],
+                  ),
+          ),
+        ),
       );
-      final stats = Column(
+      return Stack(
         children: [
-          _stat('8', Lang.instance.ar ? 'تطبيقات مكتملة' : 'shipped apps'),
-          const SizedBox(height: 10),
-          _stat('Flutter 3', Lang.instance.ar ? 'أحدث إصدار' : 'latest release'),
-          const SizedBox(height: 10),
-          _stat('AR / EN', Lang.instance.ar ? 'واجهات عربية أولاً' : 'Arabic-first UI'),
-        ],
-      );
-      if (!wide) {
-        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [text, const SizedBox(height: 26), Row(children: [Expanded(child: stats)])]);
-      }
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(flex: 3, child: text),
-          const SizedBox(width: 40),
-          SizedBox(width: 260, child: stats),
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedBuilder(
+                animation: _c,
+                builder: (context, _) => CustomPaint(painter: _BlobPainter(_c.value)),
+              ),
+            ),
+          ),
+          if (wide) SizedBox(height: 660, child: content) else content,
         ],
       );
     });
   }
 
-  Widget _stat(String big, String small) => Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(color: T.surface, border: Border.all(color: T.line), borderRadius: BorderRadius.circular(T.r)),
-        child: Row(
-          children: [
-            Text(big, style: const TextStyle(fontFamily: T.disp, fontWeight: FontWeight.w700, fontSize: 18)),
-            const SizedBox(width: 10),
-            Expanded(child: Text(small, style: const TextStyle(color: T.muted, fontSize: 12.5))),
-          ],
+  Widget _heroText(bool wide) {
+    final s = widget.s;
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Reveal(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+            decoration: BoxDecoration(color: T.accentWash, borderRadius: BorderRadius.circular(T.r)),
+            child: Text(s['role']!, style: const TextStyle(fontSize: 12, color: T.accent2, fontWeight: FontWeight.w600)),
+          ),
         ),
+        const SizedBox(height: 20),
+        Reveal(
+          delayMs: 90,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(s['hero1']!, style: _h(wide)),
+              ShaderMask(
+                shaderCallback: (r) => const LinearGradient(colors: [T.accent, T.accent2]).createShader(r),
+                child: Text(s['hero2']!, style: _h(wide).copyWith(color: Colors.white)),
+              ),
+              Text(s['hero3']!, style: _h(wide)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        Reveal(
+          delayMs: 180,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 540),
+            child: Text(s['lead']!, style: const TextStyle(fontSize: 15.5, height: 1.85, color: T.muted)),
+          ),
+        ),
+        const SizedBox(height: 26),
+        Reveal(
+          delayMs: 260,
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              _Primary(label: s['cta1']!, onTap: () {
+                ScrollScope.of(context)?.animateTo(640, duration: const Duration(milliseconds: 900), curve: Curves.easeInOutCubic);
+              }),
+              _Ghost(label: s['cta2']!, onTap: () => _launch('https://wa.me/201040685877')),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  TextStyle _h(bool wide) => TextStyle(
+        fontFamily: T.disp,
+        fontSize: wide ? 46 : 30,
+        height: 1.18,
+        fontWeight: FontWeight.w700,
+        color: T.ink,
+        letterSpacing: -0.8,
       );
 }
 
-class _Primary extends StatelessWidget {
+class _BlobPainter extends CustomPainter {
+  final double t;
+  _BlobPainter(this.t);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final blobs = [
+      [T.glowA, 0.0, 0.18, 0.30, 0.55],
+      [T.glowB, 2.1, 0.82, 0.22, 0.45],
+      [T.glowC, 4.2, 0.50, 0.75, 0.40],
+    ];
+    for (final b in blobs) {
+      final phase = t * 2 * math.pi + (b[1] as double);
+      final cx = size.width * ((b[2] as double) + 0.06 * math.sin(phase));
+      final cy = size.height * ((b[3] as double) + 0.05 * math.cos(phase * 0.8));
+      final r = size.shortestSide * (0.55 + 0.05 * math.sin(phase * 1.3));
+      final color = b[0] as Color;
+      final paint = Paint()
+        ..shader = RadialGradient(
+          colors: [color.withValues(alpha: 0.85), color.withValues(alpha: 0.0)],
+        ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: r));
+      canvas.drawCircle(Offset(cx, cy), r, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BlobPainter old) => old.t != t;
+}
+
+class _PhoneHero extends StatelessWidget {
+  final AnimationController controller;
+  final double width;
+  const _PhoneHero({required this.controller, this.width = 250});
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) {
+        final t = controller.value * 2 * math.pi;
+        final dy = 8 * math.sin(t);
+        final rot = 0.02 * math.sin(t * 0.7);
+        return Transform.translate(
+          offset: Offset(0, dy),
+          child: Transform.rotate(
+            angle: rot,
+            child: Container(
+              width: width,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(34),
+                boxShadow: [BoxShadow(color: T.ink.withValues(alpha: 0.18), blurRadius: 40, offset: const Offset(0, 22))],
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(34),
+                child: Image.asset('assets/projects/masroofy-frame.png', fit: BoxFit.contain),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _Primary extends StatefulWidget {
   final String label;
   final VoidCallback onTap;
   const _Primary({required this.label, required this.onTap});
 
   @override
+  State<_Primary> createState() => _PrimaryState();
+}
+
+class _PrimaryState extends State<_Primary> {
+  bool hover = false;
+
+  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        decoration: BoxDecoration(color: T.accent, borderRadius: BorderRadius.circular(T.r)),
-        child: Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 14)),
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => hover = true),
+      onExit: (_) => setState(() => hover = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
+          transform: Matrix4.translationValues(0, hover ? -2 : 0, 0),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(colors: hover ? [T.accent2, T.accent] : [T.accent, T.accent2]),
+            borderRadius: BorderRadius.circular(T.r),
+            boxShadow: [BoxShadow(color: T.accent.withValues(alpha: hover ? 0.38 : 0.18), blurRadius: hover ? 26 : 14, offset: const Offset(0, 8))],
+          ),
+          child: Text(widget.label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 14)),
+        ),
       ),
     );
   }
 }
 
-class _Ghost extends StatelessWidget {
+class _Ghost extends StatefulWidget {
   final String label;
   final VoidCallback onTap;
   const _Ghost({required this.label, required this.onTap});
 
   @override
+  State<_Ghost> createState() => _GhostState();
+}
+
+class _GhostState extends State<_Ghost> {
+  bool hover = false;
+
+  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        decoration: BoxDecoration(border: Border.all(color: T.line2), borderRadius: BorderRadius.circular(T.r)),
-        child: Text(label, style: const TextStyle(color: T.ink, fontWeight: FontWeight.w600, fontSize: 14)),
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => hover = true),
+      onExit: (_) => setState(() => hover = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
+          decoration: BoxDecoration(
+            color: hover ? T.surface : Colors.transparent,
+            border: Border.all(color: hover ? T.ink : T.line2),
+            borderRadius: BorderRadius.circular(T.r),
+          ),
+          child: Text(widget.label, style: const TextStyle(color: T.ink, fontWeight: FontWeight.w600, fontSize: 14)),
+        ),
       ),
     );
   }
 }
 
 class SectionHead extends StatelessWidget {
+  final String index;
   final String title;
   final String sub;
-  const SectionHead({super.key, required this.title, required this.sub});
+  const SectionHead({super.key, required this.index, required this.title, required this.sub});
 
   @override
   Widget build(BuildContext context) {
@@ -317,9 +616,12 @@ class SectionHead extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Container(width: 26, height: 2, color: T.accent),
+            Text(index, style: const TextStyle(fontFamily: T.disp, fontSize: 13, color: T.accent, fontWeight: FontWeight.w600, letterSpacing: 1.2)),
             const SizedBox(width: 10),
+            Container(width: 30, height: 1, color: T.accent),
+            const SizedBox(width: 12),
             Text(title, style: const TextStyle(fontFamily: T.disp, fontSize: 26, fontWeight: FontWeight.w700)),
           ],
         ),
@@ -340,91 +642,141 @@ class ProjectGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (context, c) {
       final cols = c.maxWidth > 980 ? 3 : (c.maxWidth > 640 ? 2 : 1);
-      final gap = 18.0;
+      const gap = 18.0;
       final w = (c.maxWidth - gap * (cols - 1)) / cols;
       return Wrap(
         spacing: gap,
         runSpacing: gap,
-        children: kProjects.map((p) => SizedBox(width: w, child: ProjectCard(p: p))).toList(),
+        children: [
+          for (var i = 0; i < kProjects.length; i++)
+            SizedBox(width: w, child: Reveal(delayMs: 60 * (i % 3), child: ProjectCard(p: kProjects[i]))),
+        ],
       );
     });
   }
 }
 
-class ProjectCard extends StatelessWidget {
+class ProjectCard extends StatefulWidget {
   final Project p;
   const ProjectCard({super.key, required this.p});
+
+  @override
+  State<ProjectCard> createState() => _ProjectCardState();
+}
+
+class _ProjectCardState extends State<ProjectCard> {
+  bool hover = false;
 
   @override
   Widget build(BuildContext context) {
     final s = Lang.instance.s;
     final ar = Lang.instance.ar;
-    return Container(
-      decoration: BoxDecoration(color: T.surface, border: Border.all(color: T.line), borderRadius: BorderRadius.circular(T.rLg)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 320,
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              color: T.bg,
-              border: Border(bottom: BorderSide(color: T.line)),
-              borderRadius: BorderRadius.vertical(top: Radius.circular(T.rLg)),
-            ),
-            padding: const EdgeInsets.fromLTRB(40, 22, 40, 0),
-            child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-              child: Image.asset('assets/projects/${p.slug}-frame.png', fit: BoxFit.cover, alignment: Alignment.topCenter),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(ar ? p.ar : p.en, style: const TextStyle(fontFamily: T.disp, fontSize: 17, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 6),
-                Text(ar ? p.descAr : p.descEn, style: const TextStyle(color: T.muted, fontSize: 13, height: 1.65)),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: p.stack
-                      .map((t) => Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                            decoration: BoxDecoration(color: T.bg, border: Border.all(color: T.line), borderRadius: BorderRadius.circular(4)),
-                            child: Text(t, style: const TextStyle(fontSize: 11, color: T.muted)),
-                          ))
-                      .toList(),
+    final p = widget.p;
+    return MouseRegion(
+      onEnter: (_) => setState(() => hover = true),
+      onExit: (_) => setState(() => hover = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOutCubic,
+        transform: Matrix4.translationValues(0, hover ? -6 : 0, 0),
+        decoration: BoxDecoration(
+          color: T.surface,
+          border: Border.all(color: hover ? T.accent.withValues(alpha: 0.45) : T.line),
+          borderRadius: BorderRadius.circular(T.rLg),
+          boxShadow: [BoxShadow(color: T.ink.withValues(alpha: hover ? 0.10 : 0.04), blurRadius: hover ? 30 : 12, offset: Offset(0, hover ? 16 : 6))],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 320,
+              width: double.infinity,
+              decoration: const BoxDecoration(
+                color: T.bg,
+                border: Border(bottom: BorderSide(color: T.line)),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(T.rLg)),
+              ),
+              padding: const EdgeInsets.fromLTRB(40, 22, 40, 0),
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+                child: AnimatedScale(
+                  scale: hover ? 1.03 : 1,
+                  duration: const Duration(milliseconds: 400),
+                  curve: Curves.easeOut,
+                  alignment: Alignment.topCenter,
+                  child: Image.asset('assets/projects/${p.slug}-frame.png', fit: BoxFit.cover, alignment: Alignment.topCenter),
                 ),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    _cardBtn(s['demo']!, 'https://somvv3a.github.io/${p.repo}/', true),
-                    const SizedBox(width: 8),
-                    _cardBtn(s['code']!, 'https://github.com/somvv3a/${p.repo}', false),
-                  ],
-                ),
-              ],
+              ),
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(ar ? p.ar : p.en, style: const TextStyle(fontFamily: T.disp, fontSize: 17, fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 6),
+                  Text(ar ? p.descAr : p.descEn, style: const TextStyle(color: T.muted, fontSize: 13, height: 1.65)),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: p.stack
+                        .map((t) => Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(color: T.bg, border: Border.all(color: T.line), borderRadius: BorderRadius.circular(4)),
+                              child: Text(t, style: const TextStyle(fontSize: 11, color: T.muted)),
+                            ))
+                        .toList(),
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      _Btn(label: s['demo']!, url: 'https://somvv3a.github.io/${p.repo}/', primary: true),
+                      const SizedBox(width: 8),
+                      _Btn(label: s['code']!, url: 'https://github.com/somvv3a/${p.repo}', primary: false),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
+}
 
-  Widget _cardBtn(String label, String url, bool primary) {
-    return GestureDetector(
-      onTap: () => _launch(url),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: primary ? T.accent : Colors.transparent,
-          border: Border.all(color: primary ? T.accent : T.line2),
-          borderRadius: BorderRadius.circular(T.r),
+class _Btn extends StatefulWidget {
+  final String label;
+  final String url;
+  final bool primary;
+  const _Btn({required this.label, required this.url, required this.primary});
+
+  @override
+  State<_Btn> createState() => _BtnState();
+}
+
+class _BtnState extends State<_Btn> {
+  bool hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => hover = true),
+      onExit: (_) => setState(() => hover = false),
+      child: GestureDetector(
+        onTap: () => _launch(widget.url),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: widget.primary ? (hover ? T.accent2 : T.accent) : (hover ? T.bg : Colors.transparent),
+            border: Border.all(color: widget.primary ? T.accent : T.line2),
+            borderRadius: BorderRadius.circular(T.r),
+          ),
+          child: Text(widget.label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: widget.primary ? Colors.white : T.ink)),
         ),
-        child: Text(label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: primary ? Colors.white : T.ink)),
       ),
     );
   }
@@ -435,13 +787,13 @@ class Skills extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const items = ['Flutter', 'Dart', 'State management', 'Firebase', 'REST APIs', 'APK publishing'];
+    const items = ['Flutter', 'Dart', 'State management', 'Firebase', 'REST APIs', 'Supabase', 'APK publishing'];
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       children: items
           .map((t) => Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
                 decoration: BoxDecoration(color: T.surface, border: Border.all(color: T.line), borderRadius: BorderRadius.circular(T.r)),
                 child: Text(t, style: const TextStyle(fontSize: 13, color: T.ink)),
               ))
@@ -450,62 +802,137 @@ class Skills extends StatelessWidget {
   }
 }
 
-class ContactSection extends StatelessWidget {
+class ContactSection extends StatefulWidget {
   final Map<String, String> s;
   const ContactSection({super.key, required this.s});
 
   @override
+  State<ContactSection> createState() => _ContactSectionState();
+}
+
+class _ContactSectionState extends State<ContactSection> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 18))..repeat();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final s = widget.s;
     return Container(
       width: double.infinity,
       color: T.dark,
-      padding: const EdgeInsets.symmetric(vertical: 64, horizontal: 22),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: T.wrap),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (context, _) => CustomPaint(painter: _DarkGlowPainter(_c.value)),
+            ),
+          ),
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: T.wrap),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 76, horizontal: 22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Reveal(child: Text(s['contact']!, style: const TextStyle(fontFamily: T.disp, fontSize: 30, fontWeight: FontWeight.w700, color: T.onDark))),
+                    const SizedBox(height: 10),
+                    Reveal(delayMs: 80, child: Text(s['contactLead']!, style: const TextStyle(color: T.onDarkMuted, fontSize: 14.5, height: 1.7))),
+                    const SizedBox(height: 26),
+                    Reveal(
+                      delayMs: 160,
+                      child: Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: [
+                          _DarkBtn(label: s['whatsapp']!, value: '+20 104 068 5877', onTap: () => _launch('https://wa.me/201040685877')),
+                          _DarkBtn(label: s['email']!, value: 'ismaelmohamed0100@gmail.com', onTap: () => _launch('mailto:ismaelmohamed0100@gmail.com')),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 40),
+                    const Divider(color: T.lineDark, height: 1),
+                    const SizedBox(height: 16),
+                    Text(s['footer']!, style: const TextStyle(color: T.onDarkMuted, fontSize: 12)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DarkBtn extends StatefulWidget {
+  final String label;
+  final String value;
+  final VoidCallback onTap;
+  const _DarkBtn({required this.label, required this.value, required this.onTap});
+
+  @override
+  State<_DarkBtn> createState() => _DarkBtnState();
+}
+
+class _DarkBtnState extends State<_DarkBtn> {
+  bool hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => hover = true),
+      onExit: (_) => setState(() => hover = false),
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: hover ? T.dark2 : Colors.transparent,
+            border: Border.all(color: hover ? T.accentOnDark : T.lineDark),
+            borderRadius: BorderRadius.circular(T.r),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(s['contact']!, style: const TextStyle(fontFamily: T.disp, fontSize: 26, fontWeight: FontWeight.w700, color: T.onDark)),
-              const SizedBox(height: 10),
-              Text(s['contactLead']!, style: const TextStyle(color: T.onDarkMuted, fontSize: 14.5)),
-              const SizedBox(height: 22),
-              Wrap(
-                spacing: 12,
-                runSpacing: 12,
-                children: [
-                  _darkBtn(s['whatsapp']!, '+20 104 068 5877', () => _launch('https://wa.me/201040685877')),
-                  _darkBtn(s['email']!, 'ismaelmohamed0100@gmail.com', () => _launch('mailto:ismaelmohamed0100@gmail.com')),
-                ],
-              ),
-              const SizedBox(height: 34),
-              const Divider(color: T.lineDark, height: 1),
-              const SizedBox(height: 16),
-              Text(s['footer']!, style: const TextStyle(color: T.onDarkMuted, fontSize: 12)),
+              Text(widget.label, style: const TextStyle(color: T.accentOnDark, fontSize: 11.5, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 3),
+              Text(widget.value, style: const TextStyle(color: T.onDark, fontSize: 14)),
             ],
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _darkBtn(String label, String value, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(border: Border.all(color: T.lineDark), borderRadius: BorderRadius.circular(T.r)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(label, style: const TextStyle(color: T.accentOnDark, fontSize: 11.5, fontWeight: FontWeight.w600)),
-            const SizedBox(height: 3),
-            Text(value, style: const TextStyle(color: T.onDark, fontSize: 14)),
-          ],
-        ),
-      ),
-    );
+class _DarkGlowPainter extends CustomPainter {
+  final double t;
+  _DarkGlowPainter(this.t);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final phase = t * 2 * math.pi;
+    final cx = size.width * (0.75 + 0.08 * math.sin(phase));
+    final cy = size.height * (0.3 + 0.1 * math.cos(phase));
+    final r = size.shortestSide * 0.9;
+    final paint = Paint()
+      ..shader = RadialGradient(
+        colors: [T.accent.withValues(alpha: 0.30), T.accent.withValues(alpha: 0.0)],
+      ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: r));
+    canvas.drawCircle(Offset(cx, cy), r, paint);
   }
+
+  @override
+  bool shouldRepaint(_DarkGlowPainter old) => old.t != t;
 }
 
 Future<void> _launch(String url) async {
