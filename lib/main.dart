@@ -508,7 +508,7 @@ class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStat
                     shaderCallback: (r) => LinearGradient(
                       begin: Alignment(-2 + 4 * v, -0.8),
                       end: Alignment(0 + 4 * v, 0.8),
-                      colors: const [T.accent2, T.accent, T.onDark, T.accent, T.accent2],
+                      colors: const [T.accent2, T.accent, Color(0xFFD98A5F), T.accent, T.accent2],
                       stops: const [0.0, 0.3, 0.5, 0.7, 1.0],
                     ).createShader(r),
                     child: child,
