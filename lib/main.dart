@@ -124,6 +124,15 @@ class PortfolioApp extends StatelessWidget {
       title: 'Ismail Mohamed · Flutter',
       debugShowCheckedModeBanner: false,
       theme: siteTheme(),
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        // The motion on this site plays for everyone: never let the device's
+        // reduced-motion / accessible-navigation flags switch it off.
+        return MediaQuery(
+          data: mq.copyWith(disableAnimations: false, accessibleNavigation: false),
+          child: child!,
+        );
+      },
       home: const HomePage(),
     );
   }
@@ -166,6 +175,7 @@ class _HomePageState extends State<HomePage> {
                       child: Column(
                         children: [
                           HeroSection(s: s),
+                          const Marquee(),
                           Center(
                             child: ConstrainedBox(
                               constraints: const BoxConstraints(maxWidth: T.wrap),
@@ -264,6 +274,70 @@ class _RevealState extends State<Reveal> {
   }
 }
 
+class Marquee extends StatefulWidget {
+  const Marquee({super.key});
+
+  @override
+  State<Marquee> createState() => _MarqueeState();
+}
+
+class _MarqueeState extends State<Marquee> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 22))..repeat();
+  static const _ar = ['مصاريفي', 'مواقيت', 'تماريني', 'مطعمي', 'مذكراتي', 'اختبار', 'طقس', 'قرطاس'];
+  static const _en = ['Masroofy', 'Mawaqit', 'Tamarini', 'Matami', 'Mothakirat', 'Ikhtibar', 'Taqs', 'Qartas'];
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = Lang.instance.ar ? _ar : _en;
+    const unit = 980.0;
+    return Container(
+      height: 54,
+      decoration: const BoxDecoration(
+        border: Border(top: BorderSide(color: T.line), bottom: BorderSide(color: T.line)),
+      ),
+      child: ClipRect(
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            final shift = _c.value * unit;
+            return Stack(
+              children: [
+                for (int k = 0; k < 3; k++)
+                  Positioned(
+                    left: k * unit - shift,
+                    top: 0,
+                    bottom: 0,
+                    child: Row(
+                      children: [
+                        for (final it in items)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            child: Row(
+                              children: [
+                                Container(width: 5, height: 5, decoration: const BoxDecoration(color: T.accent, shape: BoxShape.circle)),
+                                const SizedBox(width: 10),
+                                Text(it, style: const TextStyle(fontFamily: T.disp, fontSize: 15, fontWeight: FontWeight.w600, color: T.muted)),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
 class NavBar extends StatefulWidget {
   final ScrollController scroll;
   final Map<String, String> s;
@@ -352,7 +426,7 @@ class HeroSection extends StatefulWidget {
 }
 
 class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 24))..repeat();
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 13))..repeat();
 
   @override
   void dispose() {
@@ -425,8 +499,21 @@ class _HeroSectionState extends State<HeroSection> with SingleTickerProviderStat
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(s['hero1']!, style: _h(wide)),
-              ShaderMask(
-                shaderCallback: (r) => const LinearGradient(colors: [T.accent, T.accent2]).createShader(r),
+              AnimatedBuilder(
+                animation: _c,
+                builder: (context, child) {
+                  final v = _c.value;
+                  return ShaderMask(
+                    blendMode: BlendMode.srcIn,
+                    shaderCallback: (r) => LinearGradient(
+                      begin: Alignment(-2 + 4 * v, -0.8),
+                      end: Alignment(0 + 4 * v, 0.8),
+                      colors: const [T.accent2, T.accent, T.onDark, T.accent, T.accent2],
+                      stops: const [0.0, 0.3, 0.5, 0.7, 1.0],
+                    ).createShader(r),
+                    child: child,
+                  );
+                },
                 child: Text(s['hero2']!, style: _h(wide).copyWith(color: Colors.white)),
               ),
               Text(s['hero3']!, style: _h(wide)),
@@ -482,9 +569,9 @@ class _BlobPainter extends CustomPainter {
     ];
     for (final b in blobs) {
       final phase = t * 2 * math.pi + (b[1] as double);
-      final cx = size.width * ((b[2] as double) + 0.06 * math.sin(phase));
-      final cy = size.height * ((b[3] as double) + 0.05 * math.cos(phase * 0.8));
-      final r = size.shortestSide * (0.55 + 0.05 * math.sin(phase * 1.3));
+      final cx = size.width * ((b[2] as double) + 0.13 * math.sin(phase));
+      final cy = size.height * ((b[3] as double) + 0.11 * math.cos(phase * 0.8));
+      final r = size.shortestSide * (0.55 + 0.10 * math.sin(phase * 1.3));
       final color = b[0] as Color;
       final paint = Paint()
         ..shader = RadialGradient(
@@ -509,8 +596,8 @@ class _PhoneHero extends StatelessWidget {
       animation: controller,
       builder: (context, _) {
         final t = controller.value * 2 * math.pi;
-        final dy = 8 * math.sin(t);
-        final rot = 0.02 * math.sin(t * 0.7);
+        final dy = 16 * math.sin(t);
+        final rot = 0.045 * math.sin(t * 0.7);
         return Transform.translate(
           offset: Offset(0, dy),
           child: Transform.rotate(
@@ -519,7 +606,7 @@ class _PhoneHero extends StatelessWidget {
               width: width,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(34),
-                boxShadow: [BoxShadow(color: T.ink.withValues(alpha: 0.18), blurRadius: 40, offset: const Offset(0, 22))],
+                boxShadow: [BoxShadow(color: T.ink.withValues(alpha: 0.16 + 0.06 * math.sin(t)), blurRadius: 40 + 10 * math.sin(t), offset: const Offset(0, 22))],
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(34),
