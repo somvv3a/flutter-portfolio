@@ -34,20 +34,43 @@
   var openEl = document.getElementById("trial-open");
   var loadEl = document.getElementById("trial-load");
 
+  var opener = null;
+
+  function focusables() {
+    return Array.prototype.slice.call(
+      trial.querySelectorAll("a[href], button:not([disabled])")
+    );
+  }
+
   function open(src, name) {
+    opener = document.activeElement;
     nameEl.textContent = name || "";
     openEl.href = src;
     loadEl.hidden = false;
     frame.src = src;
     trial.hidden = false;
     document.body.style.overflow = "hidden";
+    var f = focusables();
+    if (f.length) f[f.length - 1].focus();
   }
 
   function close() {
     trial.hidden = true;
     frame.src = "about:blank";
     document.body.style.overflow = "";
+    if (opener && opener.focus) opener.focus();
+    opener = null;
   }
+
+  /* dialog-focus: keep Tab inside the open dialog */
+  trial.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab" || trial.hidden) return;
+    var f = focusables();
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   document.querySelectorAll(".try").forEach(function (b) {
     b.addEventListener("click", function () {
