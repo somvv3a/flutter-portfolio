@@ -325,3 +325,7 @@ a, button { cursor: pointer; transition: background var(--dur-fast) ease, color 
 /* dialog: keep the page behind from scrolling and keep the close in reach */
 .trial { z-index: var(--z-overlay); }
 .trial__frame iframe { touch-action: manipulation; }
+
+/* 44px targets for the wordmark and the small code links */
+.nav__mark { min-height: var(--target); display: inline-flex; align-items: center; gap: 8px; }
+.app__acts a { min-width: var(--target); justify-content: center; padding-inline: 4px; }
